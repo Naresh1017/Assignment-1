@@ -1,0 +1,23 @@
+
+#include <stdio.h>
+
+int main(void)
+{
+    double distance = 12.5;
+    double rate = 8.0;
+    int peak = 1;
+    int student = 1;
+
+    double baseFare = distance * rate;
+    double surcharge = peak ? baseFare * 0.20 : 0.0;
+    double subtotal = baseFare + surcharge;
+    double concession = student ? subtotal * 0.10 : 0.0;
+    double totalFare = subtotal - concession;
+
+    printf("Base Fare: Rs. %.2f\n", baseFare);
+    printf("Peak Surcharge: Rs. %.2f\n", surcharge);
+    printf("Student Concession: Rs. %.2f\n", concession);
+    printf("Total Fare: Rs. %.2f\n", totalFare);
+
+    return 0;
+}
