@@ -1,0 +1,43 @@
+
+#include <stdio.h>
+
+int main(void)
+{
+    double distance;
+    double totalFare = 0.0;
+
+    int valid = 0;
+    int invalid = 0;
+
+    printf("Enter trip distances (-1 to stop):\n");
+
+    while (1)
+    {
+        if (scanf("%lf", &distance) != 1)
+        {
+            printf("Malformed input. Stopping.\n");
+            break;
+        }
+
+        if (distance == -1)
+        {
+            break;
+        }
+
+        if (distance < 0 || distance > 50)
+        {
+            invalid++;
+            printf("Invalid distance.\n");
+            continue;
+        }
+
+        totalFare += distance * 8.0;
+        valid++;
+    }
+
+    printf("Valid Records: %d\n", valid);
+    printf("Invalid Records: %d\n", invalid);
+    printf("Total Fare: Rs. %.2f\n", totalFare);
+
+    return 0;
+}
