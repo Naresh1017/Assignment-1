@@ -1,0 +1,52 @@
+
+#include <stdio.h>
+
+unsigned int calls = 0;
+
+int check(void)
+{
+    calls++;
+    return 1;
+}
+
+int main(void)
+{
+    int authorised = 0;
+
+    calls = 0;
+
+    if (authorised && check())
+    {
+        printf("Access Granted\n");
+    }
+
+    printf("Logical AND calls: %u\n", calls);
+
+    calls = 0;
+
+    if (authorised & check())
+    {
+        printf("Access Granted\n");
+    }
+
+    printf("Bitwise AND calls: %u\n", calls);
+
+    unsigned int flags = 0u;
+
+    flags |= (1u << 2);
+    printf("After setting bit 2: %u\n", flags);
+
+    flags |= (1u << 4);
+    printf("After setting bit 4: %u\n", flags);
+
+    flags &= ~(1u << 2);
+    printf("After clearing bit 2: %u\n", flags);
+
+    flags ^= (1u << 1);
+    printf("After toggling bit 1: %u\n", flags);
+
+    printf("Warning 4 is %s\n",
+           (flags & (1u << 4)) ? "ON" : "OFF");
+
+    return 0;
+}
